@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YOUNGLA GYM - Registro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ENCABEZADO -->
+  <header>
+    <h1>YOUNGLA</h1>
+    <nav>
+      <a href="#">Inicio</a>
+      <a href="Planes.html">Planes</a>
+      <a href="Conocenos.html">Conocenos</a>
+      <a href="#">contacto</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h2>Entrena hoy, cambia tu vida</h2>
+  </section>
+
+  <!-- FORMULARIO -->
+  <section class="form-section">
+    <h2>Registro de Membresía</h2>
+    <form action="registro.php" method="POST">
+  <label>Nombre completo:</label>
+  <input type="text" name="nombre" required>
+
+  <label>Edad:</label>
+  <input type="number" name="edad" required>
+
+  <label>Plan:</label>
+  <select name="plan" required>
+    <option>Básico</option>
+    <option>Premium</option>
+    <option>Elite</option>
+  </select>
+
+  <label>Horario:</label>
+  <select name="horario" required>
+    <option>Mañana</option>
+    <option>Tarde</option>
+    <option>Noche</option>
+  </select>
+
+  <label>Teléfono:</label>
+  <input type="tel" name="telefono" required>
+
+  <button type="submit">Registrar</button>
+</form>
+
+  </section>
+
+  <!-- TABLA -->
+  <section class="table-section">
+    <h2>Lista de Registros</h2>
+    <table id="tablaRegistros">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Edad</th>
+          <th>Plan</th>
+          <th>Horario</th>
+          <th>Teléfono</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 YOUNGLA GYM | Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById("registroForm");
+    const tabla = document.getElementById("tablaRegistros").querySelector("tbody");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const nombre = document.getElementById("nombre").value;
+      const edad = document.getElementById("edad").value;
+      const plan = document.getElementById("plan").value;
+      const horario = document.getElementById("horario").value;
+      const telefono = document.getElementById("telefono").value;
+
+      const fila = document.createElement("tr");
+      fila.innerHTML = `
+        <td>${nombre}</td>
+        <td>${edad}</td>
+        <td>${plan}</td>
+        <td>${horario}</td>
+        <td>${telefono}</td>
+      `;
+
+      tabla.appendChild(fila);
+
+      form.reset();
+    });
+  </script>
+</body>
+</html>
+
+<?php
+include("conexion.php");
+
+$result = $conn->query("SELECT * FROM membresias");
+
+echo "<h2>Lista de registros</h2>";
+echo "<table border='1' cellpadding='10'>
+<tr><th>ID</th><th>Nombre</th><th>Edad</th><th>Plan</th><th>Horario</th><th>Teléfono</th></tr>";
+
+while($row = $result->fetch_assoc()) {
+    echo "<tr>
+    <td>".$row["id"]."</td>
+    <td>".$row["nombre"]."</td>
+    <td>".$row["edad"]."</td>
+    <td>".$row["plan"]."</td>
+    <td>".$row["horario"]."</td>
+    <td>".$row["telefono"]."</td>
+    </tr>";
+}
+echo "</table>";
+$conn->close();
+?>
+
+<?php
+include("conexion.php");
+
+$nombre   = $_POST['nombre'];
+$edad     = $_POST['edad'];
+$plan     = $_POST['plan'];
+$horario  = $_POST['horario'];
+$telefono = $_POST['telefono'];
+
+$sql = "INSERT INTO membresias (nombre, edad, plan, horario, telefono) 
+        VALUES ('$nombre','$edad','$plan','$horario','$telefono')";
+
+if ($conn->query($sql) === TRUE) {
+    echo "Registro guardado correctamente ✅ <br>";
+    echo "<a href='ver.php'>Ver registros</a>";
+} else {
+    echo "Error: " . $sql . "<br>" . $conn->error;
+}
+$conn->close();
+?>
+
+<?php
+$servername = "localhost";
+$username = "root";
+$password = "";
+$database = "gimnasio"; // Nombre de la base creada en phpMyAdmin
+
+$conn = new mysqli($servername, $username, $password, $database);
+
+if ($conn->connect_error) {
+    die("Error en la conexión: " . $conn->connect_error);
+}
+?>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto - YoungLA Gym</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fff;
+      color: #333;
+    }
+
+    /* Encabezado */
+    header {
+      background: #fff;
+      padding: 20px 0;
+      text-align: center;
+      border-bottom: 2px solid #16a34a;
+    }
+
+    header h1 {
+      margin: 0;
+      color: #16a34a;
+      font-size: 28px;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #16a34a;
+    }
+
+    /* Sección contacto */
+    .contact-section {
+      padding: 50px 20px;
+      max-width: 1200px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .contact-section h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    .contact-info {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .info-box {
+      flex: 1 1 250px;
+      background: #f5f5f5;
+      margin: 10px;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    .info-box h3 {
+      color: #16a34a;
+    }
+
+    /* Formulario */
+    .contact-form {
+      max-width: 600px;
+      margin: auto;
+      background: #f5f5f5;
+      padding: 30px;
+      border-radius: 8px;
+      text-align: left;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .contact-form button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background: #16a34a;
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .contact-form button:hover {
+      background: #0f7a35;
+    }
+
+    /* Mapa */
+    .map {
+      margin-top: 40px;
+    }
+
+    iframe {
+      width: 100%;
+      height: 350px;
+      border: none;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Encabezado con menú -->
+  <header>
+    <h1>YOUNGLA</h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="planes.html">Planes</a>
+      <a href="conocenos.html">Conócenos</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- Sección de contacto -->
+  <section class="contact-section">
+    <h2>Contáctanos</h2>
+
+    <div class="contact-info">
+      <div class="info-box">
+        <h3>📍 Dirección</h3>
+        <p>Calle Principal #123, Emiliano Zapata, Tabasco</p>
+      </div>
+      <div class="info-box">
+        <h3>📞 Teléfono</h3>
+        <p>+52 934 123 4567</p>
+      </div>
+      <div class="info-box">
+        <h3>📧 Correo</h3>
+        <p>younglagym@gmail.com</p>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <h3>Envíanos un mensaje</h3>
+      <form action="#" method="post">
+        <input type="text" name="nombre" placeholder="Tu nombre" required>
+        <input type="email" name="email" placeholder="Tu correo" required>
+        <textarea name="mensaje" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+        <button type="submit">Enviar</button>
+      </form>
+    </div>
+
+    <div class="map">
+      <h3>Encuéntranos aquí</h3>
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3721.798180535133!2d-93.151!3d17.747!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTfCsDQ0JzUwLjAiTiA5M8KwMDknMDIuMCJX!5e0!3m2!1ses!2smx!4v1633035600000!5m2!1ses!2smx" 
+        allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </section>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YOUNGLA GYM - Conócenos</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f8f8f8;
+    }
+
+    /* ----- Encabezado (igual en todas las páginas) ----- */
+    header {
+      text-align: center;
+      background: white;
+      padding: 20px 0;
+      border-bottom: 2px solid #2ecc71;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      color: #2ecc71;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #2ecc71;
+    }
+
+    /* ----- Sección Conócenos ----- */
+    .about {
+      text-align: center;
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .about h2 {
+      font-size: 28px;
+      color: #2ecc71;
+      margin-bottom: 15px;
+    }
+
+    .about p {
+      font-size: 16px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    /* ----- Galería de imágenes ----- */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      padding: 40px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Encabezado -->
+  <header>
+    <div class="logo">YOUNGLA</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="planes.html">Planes</a></li>
+        <li><a href="conocenos.html">Conócenos</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Sección Conócenos -->
+  <section class="about">
+    <h2>Conócenos</h2>
+    <p>
+      En <b>YOUNGLA Gym</b> creemos que entrenar es más que levantar pesas: es un estilo de vida. 
+      Somos un gimnasio inspirado en la disciplina, la motivación y la comunidad fitness. 
+      Nuestro objetivo es ayudarte a alcanzar tus metas con el mejor ambiente, 
+      entrenadores capacitados y equipos de última generación.
+    </p>
+  </section>
+
+  <!-- Galería de imágenes -->
+  <section class="gallery">
+    <img src="IMG/Pesas.jpg" alt="Área de pesas">
+    <img src="IMG/Zona de cardio.jpg" alt="Zona de cardio">
+    <img src="IMG/entrenamiento_funcional.webp" alt="Entrenamiento funcional">
+    <img src="IMG/clases grupales.jpg" alt="Clases grupales">
+    <img src="IMG/Fotos.jpg" alt="Área de fotos">
+    <img src="IMG/Ambiente.png" alt="Ambiente fitness">
+  </section>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planes - YoungLA Gym</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: url("LOGO.PNG") no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+    }
+
+    /* ENCABEZADO IGUAL AL DE LA PRINCIPAL */
+    
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 30px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #28a745; /* hover en verde */
+    }
+
+    /* SECCIONES */
+    section {
+      padding: 120px 20px 60px 20px;
+      text-align: center;
+    }
+
+    section h2 {
+      font-size: 36px;
+      margin-bottom: 20px;
+      color: #222;
+    }
+
+    /* ESTILO DE PLANES */
+    .planes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .plan {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .plan:hover {
+      transform: translateY(-10px);
+    }
+
+    .plan img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .plan-content {
+      padding: 25px;
+    }
+
+    .plan h3 {
+      margin-top: 0;
+      color: #222;
+      font-size: 24px;
+    }
+
+    .plan ul {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0;
+      text-align: left;
+    }
+
+    .plan ul li {
+      margin: 10px 0;
+      color: #555;
+      font-size: 15px;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .plan ul li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      color: #28a745; /* check verde */
+      font-weight: bold;
+    }
+
+    .plan p.precio {
+      font-size: 22px;
+      font-weight: bold;
+      color: #28a745;
+      margin: 20px 0 10px 0;
+    }
+
+    .plan button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      background: #28a745;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .plan button:hover {
+      background: #218838;
+    }
+    header {
+    text-align: center;
+    background: white;
+    padding: 20px 0;
+    border-bottom: 2px solid #2ecc71;
+  }
+
+  .logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #2ecc71;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center; /* centra los botones */
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s ease;
+  }
+
+  nav a:hover {
+    color: #2ecc71;
+  }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+ <!-- Encabezado -->
+<header>
+  <div class="logo">YOUNGLA</div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="planes.html">Planes</a></li>
+      <li><a href="conocenos.html">Conócenos</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+  <!-- SECCIÓN DE PLANES -->
+  <section id="planes">
+    <h2>Nuestros Planes</h2>
+    <div class="planes">
+      <div class="plan">
+        <img src="basico.jpg" alt="Plan Básico">
+        <div class="plan-content">
+          <h3>Plan Básico</h3>
+          <ul>
+            <li>Acceso al gimnasio de 8am a 2pm</li>
+            <li>Rutina personalizada inicial</li>
+            <li>1 clase grupal al mes</li>
+          </ul>
+          <p class="precio">$300 / mes</p>
+          <button>Elegir</button>
+        </div>
+      </div>
+
+      <div class="plan">
+        <img src="intermedio.jpg" alt="Plan Intermedio">
+        <div class="plan-content">
+          <h3>Plan Intermedio</h3>
+          <ul>
+            <li>Acceso ilimitado al gimnasio</li>
+            <li>Clases grupales semanales</li>
+            <li>Seguimiento mensual</li>
+          </ul>
+          <p class="precio">$500 / mes</p>
+          <button>Elegir</button>
+        </div>
+      </div>
+
+      <div class="plan">
+        <img src="premium.jpg" alt="Plan Premium">
+        <div class="plan-content">
+          <h3>Plan Premium</h3>
+          <ul>
+            <li>Acceso ilimitado al gimnasio</li>
+            <li>Clases grupales ilimitadas</li>
+            <li>Asesoría personalizada</li>
+            <li>Nutrición y dieta personalizada</li>
+          </ul>
+          <p class="precio">$800 / mes</p>
+          <button>Elegir</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
+
+/* ---------- FONDO GENERAL ---------- */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: url("IMG/LOGO.PNG") no-repeat center center fixed;
+  background-size: cover;
+  color: #333;
+}
+
+/* ---------- ENCABEZADO ---------- */
+header {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 20px;
+  text-align: center;
+  border-bottom: 2px solid #4CAF50;
+}
+
+header h1 {
+  margin: 0;
+  color: #4CAF50;
+  font-size: 2rem;
+}
+
+nav {
+  margin-top: 10px;
+}
+
+nav a {
+  color: #333;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #4CAF50;
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  height: 50vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.hero h2 {
+  font-size: 2.5rem;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 20px;
+  border-radius: 10px;
+  color: #4CAF50;
+}
+
+/* ---------- FORMULARIO ---------- */
+.form-section {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.form-section h2 {
+  color: #4CAF50;
+  margin-bottom: 20px;
+}
+
+form {
+  max-width: 500px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  text-align: left;
+  color: #333;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 20px;
+  background: #4CAF50;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #45a049;
+}
+
+/* ---------- TABLA ---------- */
+.table-section {
+  margin: 50px auto;
+  max-width: 800px;
+  padding: 20px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background: #4CAF50;
+  color: white;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+  background: rgba(255,255,255,0.9);
+  color: #333;
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+  border-top: 2px solid #4CAF50;
+}
