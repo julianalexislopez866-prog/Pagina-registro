@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planes - YoungLA Gym</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: url("LOGO.PNG") no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+    }
+
+    /* ENCABEZADO IGUAL AL DE LA PRINCIPAL */
+    
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 30px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #28a745; /* hover en verde */
+    }
+
+    /* SECCIONES */
+    section {
+      padding: 120px 20px 60px 20px;
+      text-align: center;
+    }
+
+    section h2 {
+      font-size: 36px;
+      margin-bottom: 20px;
+      color: #222;
+    }
+
+    /* ESTILO DE PLANES */
+    .planes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .plan {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .plan:hover {
+      transform: translateY(-10px);
+    }
+
+    .plan img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .plan-content {
+      padding: 25px;
+    }
+
+    .plan h3 {
+      margin-top: 0;
+      color: #222;
+      font-size: 24px;
+    }
+
+    .plan ul {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0;
+      text-align: left;
+    }
+
+    .plan ul li {
+      margin: 10px 0;
+      color: #555;
+      font-size: 15px;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .plan ul li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      color: #28a745; /* check verde */
+      font-weight: bold;
+    }
+
+    .plan p.precio {
+      font-size: 22px;
+      font-weight: bold;
+      color: #28a745;
+      margin: 20px 0 10px 0;
+    }
+
+    .plan button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      background: #28a745;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .plan button:hover {
+      background: #218838;
+    }
+    header {
+    text-align: center;
+    background: white;
+    padding: 20px 0;
+    border-bottom: 2px solid #2ecc71;
+  }
+
+  .logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #2ecc71;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center; /* centra los botones */
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s ease;
+  }
+
+  nav a:hover {
+    color: #2ecc71;
+  }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+ <!-- Encabezado -->
+<header>
+  <div class="logo">YOUNGLA</div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="planes.html">Planes</a></li>
+      <li><a href="conocenos.html">Conócenos</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+  <!-- SECCIÓN DE PLANES -->
+  <section id="planes">
+    <h2>Nuestros Planes</h2>
+    <div class="planes">
+      <div class="plan">
+        <img src="basico.jpg" alt="Plan Básico">
+        <div class="plan-content">
+          <h3>Plan Básico</h3>
+          <ul>
+            <li>Acceso al gimnasio de 8am a 2pm</li>
+            <li>Rutina personalizada inicial</li>
+            <li>1 clase grupal al mes</li>
+          </ul>
+          <p class="precio">$300 / mes</p>
+          <button>Elegir</button>
+        </div>
+      </div>
+
+      <div class="plan">
+        <img src="intermedio.jpg" alt="Plan Intermedio">
+        <div class="plan-content">
+          <h3>Plan Intermedio</h3>
+          <ul>
+            <li>Acceso ilimitado al gimnasio</li>
+            <li>Clases grupales semanales</li>
+            <li>Seguimiento mensual</li>
+          </ul>
+          <p class="precio">$500 / mes</p>
+          <button>Elegir</button>
+        </div>
+      </div>
+
+      <div class="plan">
+        <img src="premium.jpg" alt="Plan Premium">
+        <div class="plan-content">
+          <h3>Plan Premium</h3>
+          <ul>
+            <li>Acceso ilimitado al gimnasio</li>
+            <li>Clases grupales ilimitadas</li>
+            <li>Asesoría personalizada</li>
+            <li>Nutrición y dieta personalizada</li>
+          </ul>
+          <p class="precio">$800 / mes</p>
+          <button>Elegir</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

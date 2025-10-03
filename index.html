@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YOUNGLA GYM - Registro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ENCABEZADO -->
+  <header>
+    <h1>YOUNGLA</h1>
+    <nav>
+      <a href="#">Inicio</a>
+      <a href="Planes.html">Planes</a>
+      <a href="Conocenos.html">Conocenos</a>
+      <a href="#">contacto</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h2>Entrena hoy, cambia tu vida</h2>
+  </section>
+
+  <!-- FORMULARIO -->
+  <section class="form-section">
+    <h2>Registro de Membresía</h2>
+    <form action="registro.php" method="POST">
+  <label>Nombre completo:</label>
+  <input type="text" name="nombre" required>
+
+  <label>Edad:</label>
+  <input type="number" name="edad" required>
+
+  <label>Plan:</label>
+  <select name="plan" required>
+    <option>Básico</option>
+    <option>Premium</option>
+    <option>Elite</option>
+  </select>
+
+  <label>Horario:</label>
+  <select name="horario" required>
+    <option>Mañana</option>
+    <option>Tarde</option>
+    <option>Noche</option>
+  </select>
+
+  <label>Teléfono:</label>
+  <input type="tel" name="telefono" required>
+
+  <button type="submit">Registrar</button>
+</form>
+
+  </section>
+
+  <!-- TABLA -->
+  <section class="table-section">
+    <h2>Lista de Registros</h2>
+    <table id="tablaRegistros">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Edad</th>
+          <th>Plan</th>
+          <th>Horario</th>
+          <th>Teléfono</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 YOUNGLA GYM | Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById("registroForm");
+    const tabla = document.getElementById("tablaRegistros").querySelector("tbody");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const nombre = document.getElementById("nombre").value;
+      const edad = document.getElementById("edad").value;
+      const plan = document.getElementById("plan").value;
+      const horario = document.getElementById("horario").value;
+      const telefono = document.getElementById("telefono").value;
+
+      const fila = document.createElement("tr");
+      fila.innerHTML = `
+        <td>${nombre}</td>
+        <td>${edad}</td>
+        <td>${plan}</td>
+        <td>${horario}</td>
+        <td>${telefono}</td>
+      `;
+
+      tabla.appendChild(fila);
+
+      form.reset();
+    });
+  </script>
+</body>
+</html>
